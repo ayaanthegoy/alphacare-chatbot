@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alpha Care chat preview</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../alphacare-chat/assets/chat.css">
+<style>
+  body { margin: 0; font-family: "DM Sans", sans-serif; background: #fff; color: #141025; }
+  header { background: #0A315A; color: #fff; padding: 22px 40px; font-weight: 700; font-size: 20px; }
+  main { padding: 60px 40px; }
+  h1 { font-size: 40px; margin: 0 0 12px; }
+  p { color: #797979; max-width: 560px; }
+  /* Stand-in for the site's WhatsApp button (Click to Chat, bottom 15px right 15px) */
+  .fake-wa { position: fixed; bottom: 15px; right: 15px; width: 50px; height: 50px; border-radius: 50%; background: #25D366; }
+  /* Stand-in for the Hello Elementor theme's global button styles, to check they don't leak into the chat */
+  button { border: 1px solid #c36; color: #c36; padding: .5rem 1rem; border-radius: 3px; background: transparent; text-transform: uppercase; }
+</style>
+<script>
+  // Preview only: show an open chat with a sample conversation, and answer without the API.
+  var mode = location.hash.slice(1);
+  if (mode === 'open') {
+    sessionStorage.setItem('acchat_v1', JSON.stringify({ open: true, history: [
+      { role: 'user', content: 'How much does the Kyocera TASKalfa 5054ci cost?' },
+      { role: 'assistant', content: "I don't have pricing for the Kyocera TASKalfa 5054ci, as prices aren't published on our site. You can get a tailored quote from our team on WhatsApp at +971 58 551 3329 (https://wa.me/971585513329) or through the quote form at https://alphacareit.com/contact-us/. The full specifications are on the product page: https://alphacareit.com/product/taskalfa-5054ci/" },
+      { role: 'user', content: 'هل تقدمون تأجير آلات التصوير في دبي؟' },
+      { role: 'assistant', content: 'نعم، تقدم Alpha Care خطط تأجير مرنة للطابعات وآلات التصوير، وتشمل الصيانة. يمكنك الاطلاع على التفاصيل هنا: https://alphacareit.com/purchase-and-rental-services/' }
+    ] }));
+  } else if (mode === 'fresh') {
+    sessionStorage.setItem('acchat_v1', JSON.stringify({ open: true, history: [] }));
+  } else {
+    sessionStorage.removeItem('acchat_v1');
+  }
+  window.ACCHAT_CONFIG = { endpoint: '/chat', whatsapp: '971585513329', contact: 'https://alphacareit.com/contact-us/', position: 'right' };
+</script>
+</head>
+<body>
+  <header>Alpha Care Computers</header>
+  <main>
+    <h1>Printer and Copier Supplier in Dubai</h1>
+    <p>Preview page for the chat assistant plugin. The green circle stands in for the site's WhatsApp button.</p>
+  </main>
+  <div class="fake-wa"></div>
+  <script src="../alphacare-chat/assets/chat.js"></script>
+</body>
+</html>

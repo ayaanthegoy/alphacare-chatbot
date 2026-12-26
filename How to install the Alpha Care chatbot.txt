@@ -1,0 +1,96 @@
+HOW TO INSTALL THE ALPHA CARE CHATBOT ON alphacareit.com
+=========================================================
+
+You need:
+- The file alphacare-chat.zip (in this folder).
+- A WordPress admin login for alphacareit.com.
+- An Anthropic API key (it starts with sk-ant-).
+
+
+STEP 1. MAKE A NEW API KEY (recommended)
+----------------------------------------
+Use the same Anthropic account as Health1st, but make a separate key, so that
+each website's costs show separately and you can switch one off without
+affecting the other.
+
+1. Go to https://platform.claude.com and log in.
+2. Open "API keys" and click "Create key".
+3. Name it: Alpha Care chatbot
+4. Copy the key and keep it somewhere safe. You only see it once.
+
+
+STEP 2. UPLOAD THE PLUGIN
+-------------------------
+1. Go to https://alphacareit.com/wp-admin and log in.
+2. In the left menu, click Plugins > Add New Plugin.
+3. Click "Upload Plugin" at the top.
+4. Click "Choose File", pick alphacare-chat.zip, then click "Install Now".
+5. Click "Activate Plugin".
+
+
+STEP 3. ADD THE API KEY
+-----------------------
+1. In the left menu, click Settings > Alpha Care Chat.
+2. Paste the key into "Anthropic API key".
+3. Leave "AI model" on Claude Haiku 5.5.
+4. Click "Save Changes".
+
+The key is stored on the website's server only. Visitors never see it.
+
+
+STEP 4. CLEAR THE CACHE
+-----------------------
+The site uses LiteSpeed Cache, so visitors may not see the chat until the
+cache is cleared.
+
+1. In the black bar at the top of the admin area, hover over "LiteSpeed Cache".
+2. Click "Purge All".
+
+
+STEP 5. TEST IT
+---------------
+1. Open https://alphacareit.com in a private / incognito window.
+2. A round teal chat button appears at the bottom right, just above the
+   WhatsApp button.
+3. Click it and ask something like "Do you rent photocopiers?"
+   You should get an answer in a few seconds.
+4. Try it on your phone too.
+
+
+USEFUL SETTINGS (Settings > Alpha Care Chat)
+--------------------------------------------
+- Show the chat: untick it to hide the chat from the website.
+- Daily limit: the most messages the chat answers per day for all visitors
+  together (default 500). This puts a ceiling on spending.
+- Messages per visitor: stops one person sending too many (default 20 per
+  10 minutes).
+- Test mode: canned replies with no AI and no cost, for checking the look.
+- The top of the page shows how many messages were answered today and the
+  estimated cost.
+
+
+COST
+----
+With Claude Haiku 5.5, tests cost about $0.0002 per message, which is roughly
+4,000 messages for $1. The daily limit of 500 messages works out to about
+$0.10 per day at most. You can see exact billing at https://platform.claude.com.
+Add credit there (Billing) if the balance runs low, or the chat will show a
+"please contact us on WhatsApp" message instead of answering.
+
+
+CHANGING WHAT THE CHATBOT KNOWS
+-------------------------------
+The chatbot answers from the company information in the plugin file
+includes/knowledge.php. If products, phone numbers or services change, ask for
+that file to be updated, then upload the new zip (Plugins > Add New Plugin >
+Upload Plugin, then choose "Replace current with uploaded").
+
+
+IF SOMETHING GOES WRONG
+-----------------------
+- The chat button doesn't appear: purge the LiteSpeed cache (step 4) and
+  check "Show the chat" is ticked.
+- The chat says "Sorry, I can't answer right now": check the API key is saved
+  (step 3) and that the Anthropic account has credit.
+- To remove it completely: Plugins > Alpha Care Chat Assistant > Deactivate,
+  then Delete. This also deletes the saved key.
